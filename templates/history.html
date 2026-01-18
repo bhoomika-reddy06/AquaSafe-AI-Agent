@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction History</title>
+    <style>
+        body { font-family: Arial; background:#f2f9ff; padding:20px; }
+        table { border-collapse: collapse; width:100%; }
+        th, td { padding:10px; border:1px solid #ccc; text-align:center; }
+        th { background:#0077cc; color:white; }
+    </style>
+</head>
+<body>
+
+<h2>📊 Water Quality Prediction History</h2>
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>pH</th>
+    <th>Turbidity</th>
+    <th>Conductivity</th>
+    <th>Result</th>
+    <th>Time</th>
+</tr>
+
+{% for row in data %}
+<tr>
+    <td>{{ row.id }}</td>
+    <td>{{ row.ph }}</td>
+    <td>{{ row.turbidity }}</td>
+    <td>{{ row.conductivity }}</td>
+    <td>{{ row.result }}</td>
+    <td>{{ row.time }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>

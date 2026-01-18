@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Water Quality AI Agent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<div class="bubble" style="left:10%; animation-delay:0s;"></div>
+<div class="bubble" style="left:30%; animation-delay:3s;"></div>
+<div class="bubble" style="left:50%; animation-delay:6s;"></div>
+<div class="bubble" style="left:70%; animation-delay:2s;"></div>
+<div class="bubble" style="left:90%; animation-delay:5s;"></div>
+<body>
+<div class="page">
+
+    <!-- Title section -->
+    <div class="header">
+        <h1>💧 AquaSafe AI Agent</h1>
+        <p>Smart water quality classification system</p>
+    </div>
+
+    <!-- Form section -->
+    <div class="form-section">
+        <form method="POST" class="form-card">
+            <input type="number" step="0.1" name="ph" placeholder="pH Level" required>
+            <input type="number" step="0.1" name="turbidity" placeholder="Turbidity (NTU)" required>
+            <input type="number" step="0.1" name="conductivity" placeholder="Conductivity (µS/cm)" required>
+
+            <button type="submit">Check Quality</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result {{ prediction_class }}">
+            {{ prediction }}
+        </div>
+        {% endif %}
+
+        <a href="/history" class="db-btn">📂 Database</a>
+    </div>
+
+</div>
+</body>
